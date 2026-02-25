@@ -8,7 +8,7 @@ import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import { useLocation } from "@docusaurus/router";
-import { isSamePath } from "@docusaurus/theme-common";
+import { isSamePath } from "@docusaurus/theme-common/internal";
 
 function NavLink({
   activeBasePath,
@@ -34,6 +34,8 @@ function NavLink({
         ? {
             href: prependBaseUrlToHref ? normalizedHref : href,
           }
+        : !to
+        ? {}
         : {
             isNavLink: true,
             activeClassName,
@@ -41,9 +43,17 @@ function NavLink({
             //`activeVersion` becomes undefined on the home page
             //Since the `stable/${toUrl}` is served as route
             //otherwise `activeVersion.path/${toUrl}`
-            to: activeVersion
-              ? activeVersion.path + toUrl
-              : latestVersion.path + toUrl, //Added
+            to: (() => {
+              if (!to) return undefined;
+              const versionPath = activeVersion
+                ? activeVersion.path
+                : latestVersion.path;
+              // Avoid double-prefixing if toUrl already starts with versionPath
+              if (toUrl.startsWith(versionPath)) {
+                return toUrl;
+              }
+              return versionPath + toUrl;
+            })(),
             ...(activeBasePath || activeBaseRegex
               ? {
                   isActive: (_match, location) =>

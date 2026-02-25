@@ -11,6 +11,7 @@ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import DocPaginator from "@theme/DocPaginator";
 import DocVersionBanner from "@theme/DocVersionBanner";
+import DocBreadcrumbs from "@theme/DocBreadcrumbs";
 import TOC from "@theme/TOC";
 import clsx from "clsx";
 import styles from "./styles.module.css";
@@ -82,6 +83,7 @@ export const DocContent = ({ Content, contentRef, readingTimeInWords }) => {
             [styles.docItemCol]: !hideTableOfContents,
           })}
         >
+          <DocBreadcrumbs />
           <DocVersionBanner versionMetadata={versionMetadata} />
           <div className={styles.docItemContainer}>
             <article className="article-content">
