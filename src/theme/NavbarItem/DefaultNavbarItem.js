@@ -28,6 +28,13 @@ function NavLink({
   const normalizedHref = useBaseUrl(href, {
     forcePrependBaseUrl: true,
   });
+  // Determine the version-prefixed URL, avoiding double-prefixing
+  // when DocNavbarItem already resolves to a full versioned path
+  const versionPath = activeVersion ? activeVersion.path : latestVersion.path;
+  const resolvedTo = toUrl
+    ? (toUrl.startsWith(versionPath) ? toUrl : versionPath + toUrl)
+    : undefined;
+
   return (
     <Link
       {...(href
@@ -37,13 +44,7 @@ function NavLink({
         : {
             isNavLink: true,
             activeClassName,
-            // Modified this (to)
-            //`activeVersion` becomes undefined on the home page
-            //Since the `stable/${toUrl}` is served as route
-            //otherwise `activeVersion.path/${toUrl}`
-            to: activeVersion
-              ? activeVersion.path + toUrl
-              : latestVersion.path + toUrl, //Added
+            to: resolvedTo,
             ...(activeBasePath || activeBaseRegex
               ? {
                   isActive: (_match, location) =>
