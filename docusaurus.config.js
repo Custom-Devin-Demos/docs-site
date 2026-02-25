@@ -41,28 +41,44 @@ module.exports = {
       },
       items: [
         {
-          type: "doc",
-          label: "Get Started",
-          docId: "getting-started/overview",
+          type: "dropdown",
+          label: "Getting Started",
           position: "left",
+          className: "mega-menu",
+          items: [
+            {
+              type: "doc",
+              label: "Get Started",
+              docId: "getting-started/overview",
+              description: "Learn about Zowe fundamentals, architecture, and key concepts",
+            },
+            {
+              type: "doc",
+              label: "Setup",
+              docId: "user-guide/install-overview",
+              description: "Install and configure Zowe server and client components",
+            },
+          ],
         },
         {
-          type: "doc",
-          label: "Setup",
-          docId: "user-guide/install-overview",
+          type: "dropdown",
+          label: "Guides",
           position: "left",
-        },
-        {
-          type: "doc",
-          label: "Use",
-          docId: "user-guide/zowe-getting-started-tutorial",
-          position: "left",
-        },
-        {
-          type: "doc",
-          label: "Extend",
-          docId: "extend/extend-zowe-overview",
-          position: "left",
+          className: "mega-menu",
+          items: [
+            {
+              type: "doc",
+              label: "Use",
+              docId: "user-guide/zowe-getting-started-tutorial",
+              description: "Tutorials and guides for using Zowe components",
+            },
+            {
+              type: "doc",
+              label: "Extend",
+              docId: "extend/extend-zowe-overview",
+              description: "Build extensions and integrate with Zowe APIs",
+            },
+          ],
         },
         {
           type: "doc",
@@ -73,7 +89,6 @@ module.exports = {
         {
           type: "doc",
           label: "Contribute",
-          docId: "contribute/contributing",
           docId: "contribute/roadmap-contribute",
           position: "left",
         },
