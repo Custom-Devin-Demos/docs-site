@@ -183,6 +183,118 @@ html[data-theme="dark"] .alert--danger, html[data-theme="dark"] .alert--danger a
   background: var(--ifm-scrollbar-thumb-hover-background-color);
 }
 
+/* Mega Menu Dropdown */
+.mega-menu__dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 420px;
+  padding: 1rem;
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-md);
+  z-index: var(--ifm-z-index-dropdown);
+}
+
+.dropdown--hoverable:hover .mega-menu__dropdown,
+.dropdown--show .mega-menu__dropdown {
+  display: block;
+}
+
+.mega-menu__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.mega-menu__item {
+  padding: 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  transition: background-color 0.2s ease;
+}
+
+.mega-menu__item:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.mega-menu__link.dropdown__link {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+  padding: 0;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.mega-menu__link.dropdown__link:hover {
+  background: none;
+  color: var(--ifm-color-primary);
+}
+
+.mega-menu__meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.mega-menu__icon {
+  flex-shrink: 0;
+  color: var(--ifm-color-primary);
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.mega-menu__description {
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.4;
+}
+
+html[data-theme="dark"] .mega-menu__description {
+  color: var(--ifm-color-emphasis-500);
+}
+
+/* Breadcrumbs */
+.breadcrumbsContainer {
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbs__item:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.5rem;
+  color: var(--ifm-color-emphasis-500);
+  font-size: 0.85rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 500;
+}
+
+.breadcrumbs__link {
+  font-size: 0.85rem;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.breadcrumbs__link:hover {
+  text-decoration: underline;
+}
+
 /* Landing Page Search Bar */
 .searchDiv {
   margin: auto;

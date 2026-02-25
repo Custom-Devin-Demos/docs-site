@@ -20,6 +20,7 @@ import {
 } from "@docusaurus/plugin-content-docs/client";
 import DocsInfo from "./DocsInfo";
 import DocsRating from "./DocsRating";
+import DocBreadcrumbs from "@theme/DocBreadcrumbs";
 
 export const DocContent = ({ Content, contentRef, readingTimeInWords }) => {
   const { siteConfig } = useDocusaurusContext();
@@ -85,6 +86,7 @@ export const DocContent = ({ Content, contentRef, readingTimeInWords }) => {
           <DocVersionBanner versionMetadata={versionMetadata} />
           <div className={styles.docItemContainer}>
             <article className="article-content">
+              <DocBreadcrumbs />
               {showVersionBadge && (
                 <div>
                   <span className="badge badge--secondary">
