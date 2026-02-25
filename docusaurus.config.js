@@ -41,28 +41,40 @@ module.exports = {
       },
       items: [
         {
-          type: "doc",
-          label: "Get Started",
-          docId: "getting-started/overview",
+          type: "dropdown",
+          label: "Getting Started",
           position: "left",
+          className: "mega-menu",
+          items: [
+            {
+              type: "doc",
+              label: "Get Started",
+              docId: "getting-started/overview",
+            },
+            {
+              type: "doc",
+              label: "Setup",
+              docId: "user-guide/install-overview",
+            },
+          ],
         },
         {
-          type: "doc",
-          label: "Setup",
-          docId: "user-guide/install-overview",
+          type: "dropdown",
+          label: "Guides",
           position: "left",
-        },
-        {
-          type: "doc",
-          label: "Use",
-          docId: "user-guide/zowe-getting-started-tutorial",
-          position: "left",
-        },
-        {
-          type: "doc",
-          label: "Extend",
-          docId: "extend/extend-zowe-overview",
-          position: "left",
+          className: "mega-menu",
+          items: [
+            {
+              type: "doc",
+              label: "Use",
+              docId: "user-guide/zowe-getting-started-tutorial",
+            },
+            {
+              type: "doc",
+              label: "Extend",
+              docId: "extend/extend-zowe-overview",
+            },
+          ],
         },
         {
           type: "doc",
@@ -73,7 +85,6 @@ module.exports = {
         {
           type: "doc",
           label: "Contribute",
-          docId: "contribute/contributing",
           docId: "contribute/roadmap-contribute",
           position: "left",
         },
